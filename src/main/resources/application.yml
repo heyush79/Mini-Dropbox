@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dropbox
+    username: dropboxuser
+    password: dropboxpass
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  file-storage:
+    base-dir: ./storage
+    chunk-size: 1048576 # 1MB chunks
+  jwt:
+    secret: your-strong-secret-key-change-this-for-production
+    expiration-ms: 86400000 # 24 hours

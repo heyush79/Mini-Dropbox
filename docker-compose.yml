@@ -1,0 +1,38 @@
+
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: dropbox-postgres
+    environment:
+      POSTGRES_DB: dropbox
+      POSTGRES_USER: dropboxuser
+      POSTGRES_PASSWORD: dropboxpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dropboxuser -d dropbox"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  dropbox-app:
+    build: .
+    container_name: dropbox-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/dropbox
+      SPRING_DATASOURCE_USERNAME: dropboxuser
+      SPRING_DATASOURCE_PASSWORD: dropboxpass
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - file_storage:/app/storage
+
+volumes:
+  postgres_data:
+  file_storage:
