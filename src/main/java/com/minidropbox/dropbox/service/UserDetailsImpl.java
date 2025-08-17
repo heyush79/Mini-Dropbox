@@ -10,11 +10,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 import com.minidropbox.dropbox.model.User;
 
 public class UserDetailsImpl implements UserDetails {
-    private Long id;
-    private String username;
-    private String email;
-    private String password;
-    private Collection<? extends GrantedAuthority> authorities;
+    private final Long id;
+    private final String username;
+    private final String email;
+    private final String password;
+    private final Collection<? extends GrantedAuthority> authorities;
 
     public UserDetailsImpl(Long id, String username, String email, String password, Collection<? extends GrantedAuthority> authorities) {
         this.id = id;

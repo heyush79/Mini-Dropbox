@@ -22,3 +22,4 @@ app:
   jwt:
     secret: your-strong-secret-key-change-this-for-production
     expiration-ms: 86400000 # 24 hours
+    
